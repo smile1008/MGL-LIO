@@ -23,7 +23,7 @@
 
 ## 安装 SI-LIO + Gate
 
-请将 `CATKIN_WS` 改成自己的 catkin 工作空间绝对路径。仓库中的 `SI-LIO/` 已是完整源码；不需要另行克隆上游或应用补丁。
+请将 `CATKIN_WS` 改成自己的 catkin 工作空间绝对路径。
 
 ```bash
 CATKIN_WS=/absolute/path/to/catkin_ws
