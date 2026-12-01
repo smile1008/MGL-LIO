@@ -1,6 +1,6 @@
 # MGL-LIO: Model-Guided Learning for LiDAR-Inertial Odometry
 
-本仓库提供在单迭代 SI-LIO 上使用 18 维 MLP Gate 的**完整 ROS 包源码**和训练脚本。
+本仓库提供在单迭代SI-LIO上使用18维MLP Gate的完整ROS包源码和训练脚本。当前部署模型文件标明436维，额外保留了一个值为1.0的历史特征模式标记
 
 ## 源码组成与来源
 
@@ -13,7 +13,7 @@
 | `scripts/silio_mlp_export_gate.py` | 将 PyTorch checkpoint 导出为 C++ 在线推理读取的文本模型 |
 | 其余 `scripts/` | 上述脚本直接依赖的数据准备与 SO(3) 工具代码 |
 
-本实现基于 [SI-LIO](https://github.com/USTC-AIR-Lab/SI-LIO)；原 ROS 包中的 `README.md` 和 `package.xml` 保留在 `SI-LIO/`，来源及许可说明见 [NOTICE.md](NOTICE.md)。
+本实现基于 [SI-LIO](https://github.com/USTC-AIR-Lab/SI-LIO)；原ROS包中的 `README.md` 和 `package.xml` 保留在 `SI-LIO/`，来源及许可说明见 [NOTICE.md](NOTICE.md)。
 
 ## 环境
 
@@ -35,7 +35,7 @@ source devel/setup.bash
 rospack find inva_fast_lio
 ```
 
-ROS 包名为 `inva_fast_lio`。安装对应的 LiDAR 驱动及消息包之后再构建。该实现的滤波更新循环在 `SI-LIO/include/esekfom.hpp` 中固定为单次更新
+ROS 包名为 `inva_fast_lio`。安装对应的LiDAR驱动及消息包之后再构建。该实现的滤波更新循环在 `SI-LIO/include/esekfom.hpp` 中固定为单次更新
 
 ## 训练与推理流程
 
