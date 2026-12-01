@@ -1,0 +1,47 @@
+# Trained weights and exported model parameters (never publish these)
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.onnx
+*model_export*.txt
+gate_mlp_export*.txt
+normalization.npz
+
+# Training inputs and outputs
+*.npz
+*.npy
+*.jsonl
+*.bag
+*.db3
+*.mcap
+*.pcd
+*.ply
+*.bin
+*.log
+*.csv
+*.tsv
+*.png
+*.jpg
+*.jpeg
+*.pdf
+*.mp4
+*.avi
+datasets/
+data/
+outputs/
+results/
+runs/
+checkpoints/
+logs/
+
+# Build and local environment
+build/
+devel/
+install/
+venv/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
