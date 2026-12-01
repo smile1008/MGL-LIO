@@ -62,9 +62,9 @@ ROS 包名为 `inva_fast_lio`。安装对应的 LiDAR 驱动及消息包之后�
      --weight-placement outside-square --gate-edge-weight 0.0001
    ```
 
-   这里的 `0.0001` 只是命令示例，不是跨数据集通用最优 edge；必须在训练/验证数据上选择，不能在测试序列上选参。数据划分可用脚本的 `--train-sequence-ids`、`--val-sequence-ids`、`--test-sequence-ids` 显式指定。
+   这里的 `0.0001` 只是命令示例，不是跨数据集通用最优 edge
 
-3. 可选：以单帧 checkpoint 初始化多帧相对终点损失训练。该脚本直接读取数据集中的状态、IMU 转移和量测转移字段；旧 teacher JSONL 若缺这些字段，不应伪装成等价数据。
+3. 可选：以单帧 checkpoint 初始化多帧相对终点损失训练。该脚本直接读取数据集中的状态、IMU 转移和量测转移字段
 
    ```bash
    python3 scripts/silio_mlp_train_gate_w5_relative_endpoint.py \
@@ -75,7 +75,7 @@ ROS 包名为 `inva_fast_lio`。安装对应的 LiDAR 驱动及消息包之后�
      --gate-mode state18 --rot-weight 3 --pos-weight 11
    ```
 
-4. 导出并运行在线 Gate。C++ 读取的是**436 输入、18 输出的文本模型**，不能直接把 `.pt` 文件作为 `mlp_gate_model_path`：
+4. 导出并运行在线 Gate。C++ 读取的是436 输入、18 输出的文本模型：
 
    ```bash
    python3 scripts/silio_mlp_export_gate.py \
@@ -89,8 +89,4 @@ ROS 包名为 `inva_fast_lio`。安装对应的 LiDAR 驱动及消息包之后�
 
    然后回放对应的 bag。单帧与多帧模型都沿用 436 维在线特征，模型必须与其训练时的特征定义、归一化、输出维数和配置匹配。
 
-## 发布范围与复现边界
 
-- `436` 维是当前 C++ 输入的实际维数，包含特征模式标记；不要与其它实验版本的 `442` 维输入混用。
-- 代码可用于重新训练与运行，但本仓库不提供论文表格的现成权重、原始数据或一键复现实验脚本。复现具体精度还需要对应数据划分、传感器配置、GT 变换、选模与评估协议。
-- `.gitignore` 阻止常见权重、导出模型、数据集和结果文件进入仓库。提交前仍须检查 `git status` 与 `git ls-files`，避免误传个人数据。
