@@ -1,46 +1,41 @@
 # MGL-LIO: Model-Guided Learning for LiDAR-Inertial Odometry
 
-本目录整理了在单迭代 SI-LIO 上使用 18 维 MLP Gate 的实现与训练代码。它是**源码发布包**：不包含训练好的权重、导出的模型、数据集、轨迹或实验日志。`Gate` 与论文中的 MGL-LIO 指同一方法。
+本仓库提供在单迭代 SI-LIO 上使用 18 维 MLP Gate 的**完整 ROS 包源码**和训练脚本。克隆后不需要另外下载 SI-LIO 或应用补丁。不包含训练好的权重、导出的模型、数据集、轨迹或实验日志。`Gate` 与论文中的 MGL-LIO 指同一方法。
 
 ## 源码组成与来源
 
 | 路径 | 作用 |
 | --- | --- |
-| `patches/si_lio_mgl_gate.patch` | 针对指定上游 SI-LIO 提交的修改，包含 Gate 在线推理、teacher 采样、单迭代滤波接口和必要的辅助改动 |
-| `si_lio_additions/include/` | GT 轨迹读取和训练样本记录头文件 |
-| `si_lio_additions/config/`、`si_lio_additions/launch/` | NCLT 示例配置、teacher 与 Gate 启动文件 |
+| `SI-LIO/` | 完整的 ROS 1 `inva_fast_lio` 包：单迭代滤波、Gate 在线推理、teacher 采样、配置与 launch |
 | `scripts/silio_mlp_prepare_436_direct.py` | 将 teacher JSONL 转成 436 维训练数据 |
 | `scripts/silio_mlp_train_gate.py` | 单帧 18 维 Gate 训练与 edge 正则化搜索 |
 | `scripts/silio_mlp_train_gate_w5_relative_endpoint.py` | 多帧相对终点损失微调；`--window` 可选择窗口长度 |
 | `scripts/silio_mlp_export_gate.py` | 将 PyTorch checkpoint 导出为 C++ 在线推理读取的文本模型 |
 | 其余 `scripts/` | 上述脚本直接依赖的数据准备与 SO(3) 工具代码 |
 
-上游项目：[USTC-AIS-Lab/SI-LIO](https://github.com/USTC-AIS-Lab/SI-LIO)，基准提交 `f04e746016903fbe93f973f4f8dfea3f85b33697`。本目录没有复制上游仓库的完整源码；参见 [NOTICE.md](NOTICE.md)。
+本实现基于 [SI-LIO](https://github.com/USTC-AIR-Lab/SI-LIO)；原 ROS 包中的 `README.md` 和 `package.xml` 保留在 `SI-LIO/`，来源及许可说明见 [NOTICE.md](NOTICE.md)。
 
 ## 环境
 
-- ROS 1/catkin 环境，以及上游 SI-LIO 要求的 `Eigen3`、`PCL`、`Sophus`、`livox_ros_driver` 等依赖。具体版本以固定的上游提交为准。
+- ROS 1/catkin 环境，以及 `Eigen3`、`PCL`、`Sophus`、`livox_ros_driver` 等依赖。`SI-LIO/CMakeLists.txt` 目前按原实验环境从 `/usr/local/lib/libSophus.so` 链接 Sophus；若安装位置不同，需先按本机路径调整该项。
 - Python 3、NumPy、PyTorch。使用 `python3 -m pip install -r requirements-training.txt` 安装训练脚本的基本依赖。
 - 训练需要与 SI-LIO 时间、坐标系一致的 GT。不同数据集的 LiDAR/IMU topic、外参、时间戳、GT 转换和评估协议必须分别核实；这里的 NCLT 配置不能直接用于 HRMC 或 AgriLiRa4D。
 
 ## 安装 SI-LIO + Gate
 
-以下命令假设当前目录是本发布包的根目录。请将 `CATKIN_WS` 改成自己的 catkin 工作空间绝对路径；只在**干净的上游仓库**上应用补丁。
+请将 `CATKIN_WS` 改成自己的 catkin 工作空间绝对路径。仓库中的 `SI-LIO/` 已是完整源码；不需要另行克隆上游或应用补丁。
 
 ```bash
 CATKIN_WS=/absolute/path/to/catkin_ws
 mkdir -p "$CATKIN_WS/src"
-git clone https://github.com/USTC-AIS-Lab/SI-LIO.git "$CATKIN_WS/src/SI-LIO"
-git -C "$CATKIN_WS/src/SI-LIO" checkout f04e746016903fbe93f973f4f8dfea3f85b33697
-git -C "$CATKIN_WS/src/SI-LIO" apply --check "$PWD/patches/si_lio_mgl_gate.patch"
-git -C "$CATKIN_WS/src/SI-LIO" apply "$PWD/patches/si_lio_mgl_gate.patch"
-cp -a si_lio_additions/. "$CATKIN_WS/src/SI-LIO/"
+git clone https://github.com/smile1008/MGL-LIO.git "$CATKIN_WS/src/MGL-LIO"
 cd "$CATKIN_WS"
 catkin_make
 source devel/setup.bash
+rospack find inva_fast_lio
 ```
 
-上游 ROS 包名为 `inva_fast_lio`。安装对应的 LiDAR 驱动及消息包之后再构建。该实现的滤波更新循环在 `include/esekfom.hpp` 中固定为**单次更新**；示例 launch 中的 `max_iteration=3` 不代表在线实际执行三次迭代。
+ROS 包名为 `inva_fast_lio`。安装对应的 LiDAR 驱动及消息包之后再构建。该实现的滤波更新循环在 `SI-LIO/include/esekfom.hpp` 中固定为**单次更新**；示例 launch 中的 `max_iteration=3` 不代表在线实际执行三次迭代。构建命令给出源码构建路径，不保证在未经配置的系统上自动安装上述依赖。
 
 ## 训练与推理流程
 

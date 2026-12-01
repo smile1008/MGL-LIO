@@ -1,13 +1,14 @@
-# Source provenance
+# Source provenance and license status
 
 This project is based on the SI-LIO source repository at
 https://github.com/USTC-AIS-Lab/SI-LIO, commit
 `f04e746016903fbe93f973f4f8dfea3f85b33697`.
 
-The upstream snapshot inspected for this release did not contain a LICENSE,
-COPYING, or NOTICE file. For that reason this package does **not** bundle a
-complete copy of upstream SI-LIO or assert a license for upstream code. It
-contains a patch to that exact upstream commit and the additional Gate files.
-Anyone redistributing or using upstream SI-LIO must independently verify its
-terms with the upstream authors. This notice does not grant rights to upstream
-source code or experimental datasets.
+This repository includes the complete modified SI-LIO ROS package in
+`SI-LIO/`. The upstream `package.xml` declares `BSD`, but the inspected
+snapshot has no standalone LICENSE, COPYING, or NOTICE text and does not
+identify a specific BSD variant. We preserve the upstream package metadata
+and README, including its acknowledgement of S-FAST-LIO and FAST-LIO; we do
+not invent a BSD license text or claim ownership of upstream code. Users who
+need definitive redistribution terms should confirm them with the upstream
+maintainers. This notice does not grant rights to experimental datasets.
