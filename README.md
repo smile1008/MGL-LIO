@@ -1,6 +1,6 @@
 # MGL-LIO: Model-Guided Learning for LiDAR-Inertial Odometry
 
-本仓库提供在单迭代 SI-LIO 上使用 18 维 MLP Gate 的**完整 ROS 包源码**和训练脚本。克隆后不需要另外下载 SI-LIO 或应用补丁。不包含训练好的权重、导出的模型、数据集、轨迹或实验日志。`Gate` 与论文中的 MGL-LIO 指同一方法。
+本仓库提供在单迭代 SI-LIO 上使用 18 维 MLP Gate 的**完整 ROS 包源码**和训练脚本。
 
 ## 源码组成与来源
 
