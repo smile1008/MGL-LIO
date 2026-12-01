@@ -35,7 +35,7 @@ source devel/setup.bash
 rospack find inva_fast_lio
 ```
 
-ROS 包名为 `inva_fast_lio`。安装对应的 LiDAR 驱动及消息包之后再构建。该实现的滤波更新循环在 `SI-LIO/include/esekfom.hpp` 中固定为**单次更新**；示例 launch 中的 `max_iteration=3` 不代表在线实际执行三次迭代。构建命令给出源码构建路径，不保证在未经配置的系统上自动安装上述依赖。
+ROS 包名为 `inva_fast_lio`。安装对应的 LiDAR 驱动及消息包之后再构建。该实现的滤波更新循环在 `SI-LIO/include/esekfom.hpp` 中固定为单次更新
 
 ## 训练与推理流程
 
