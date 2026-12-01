@@ -25,15 +25,17 @@
 
 ## 安装 SI-LIO + Gate
 
-以下命令假设当前目录是本发布包的根目录，并且 `<catkin_ws>` 是准备使用的 catkin 工作空间。请把占位路径换为实际路径；只在**干净的上游仓库**上应用补丁。
+以下命令假设当前目录是本发布包的根目录。请将 `CATKIN_WS` 改成自己的 catkin 工作空间绝对路径；只在**干净的上游仓库**上应用补丁。
 
 ```bash
-git clone https://github.com/USTC-AIS-Lab/SI-LIO.git <catkin_ws>/src/SI-LIO
-git -C <catkin_ws>/src/SI-LIO checkout f04e746016903fbe93f973f4f8dfea3f85b33697
-git -C <catkin_ws>/src/SI-LIO apply --check "$PWD/patches/si_lio_mgl_gate.patch"
-git -C <catkin_ws>/src/SI-LIO apply "$PWD/patches/si_lio_mgl_gate.patch"
-cp -a si_lio_additions/. <catkin_ws>/src/SI-LIO/
-cd <catkin_ws>
+CATKIN_WS=/absolute/path/to/catkin_ws
+mkdir -p "$CATKIN_WS/src"
+git clone https://github.com/USTC-AIS-Lab/SI-LIO.git "$CATKIN_WS/src/SI-LIO"
+git -C "$CATKIN_WS/src/SI-LIO" checkout f04e746016903fbe93f973f4f8dfea3f85b33697
+git -C "$CATKIN_WS/src/SI-LIO" apply --check "$PWD/patches/si_lio_mgl_gate.patch"
+git -C "$CATKIN_WS/src/SI-LIO" apply "$PWD/patches/si_lio_mgl_gate.patch"
+cp -a si_lio_additions/. "$CATKIN_WS/src/SI-LIO/"
+cd "$CATKIN_WS"
 catkin_make
 source devel/setup.bash
 ```
